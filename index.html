@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Stickman Battle</title>
+<link rel="icon" href="data:,">
+<style>
+  html,body{margin:0;height:100%;background:#070a18;overflow:hidden}
+  #game{width:100vw;height:100vh}
+  #game canvas{box-shadow:0 0 60px rgba(0,0,0,.7)}
+  #boot-error{display:none;position:fixed;inset:0;align-items:center;justify-content:center;color:#fff;font:20px/1.6 sans-serif;text-align:center;padding:24px}
+</style>
+</head>
+<body>
+<div id="game"></div>
+<div id="boot-error">Failed to load the game engine.<br>Make sure the <b>vendor/phaser.min.js</b> file sits next to index.html.</div>
+<!-- 加载顺序固定：引擎 → 逻辑 → 角色动作 → 场景美术 → 画面 -->
+<script src="vendor/phaser.min.js" onerror="document.getElementById('boot-error').style.display='flex'"></script>
+<script src="core.js"></script>
+<script src="rig.js"></script>
+<script src="art.js"></script>
+<script src="view.js"></script>
+</body>
+</html>
